@@ -1,0 +1,105 @@
+@use "@scss/global" as *;
+
+.filters__price {
+    &-range {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+
+        &_min {
+            z-index: 2;
+        }
+
+        &_max {
+            z-index: 1;
+        }
+
+        &-thumb {
+            position: absolute;
+            top: z(12px);
+            left: 0;
+            transform: translate(-50%, -50%);
+            width: z(20px);
+            height: z(20px);
+            background: c("white");
+            border: z(0.5px) solid c("black");
+            border-radius: 50%;
+            cursor: grab;
+            pointer-events: auto;
+            transition: transform 0.1s ease;
+            user-select: none;
+            box-sizing: border-box;
+
+            &:hover {
+                transform: translate(-50%, -50%) scale(1.1);
+                cursor: grab;
+            }
+
+            &:active {
+                transform: translate(-50%, -50%) scale(1.15);
+                cursor: grabbing;
+            }
+        }
+
+        &-hidden {
+            display: none !important;
+        }
+    }
+
+    &__range-wrapper {
+        position: relative;
+        width: calc(100% - z(20px));
+        padding: z(10px) 0;
+        margin: 0 z(10px);
+    }
+
+    &__visual-track {
+        position: relative;
+        width: 100%;
+        height: z(4px);
+        background: c("gray-light");
+        border-radius: z(2px);
+    }
+
+    &__progress {
+        position: absolute;
+        top: 0;
+        left: var(--price-min-percent, 0%);
+        width: calc(
+            var(--price-max-percent, 100%) - var(--price-min-percent, 0%)
+        );
+        height: 100%;
+        background: c("black");
+        border-radius: z(2px);
+    }
+
+    &-input {
+        background: #f2efea;
+        @include reset-pm();
+        padding: z(10) z(13px) !important;
+        border: none;
+        width: calc(50% - z(4px));
+        text-align: center;
+        height: z(40px);
+        box-sizing: border-box;
+
+        @include t(14px);
+
+        &:focus-visible {
+            border-radius: 0 !important;
+            outline-color: c("black");
+        }
+    }
+
+    &__input-wrapper {
+        display: flex;
+        gap: z(8px);
+    }
+}
+
+.tooltip__content:has(.filters__price__range-wrapper) {
+    max-width: z(280px);
+}

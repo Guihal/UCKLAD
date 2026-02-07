@@ -1,0 +1,12 @@
+@use "sass:math" as math;
+
+$content-padding: 100px;
+$content-width: 1520px;
+$content-width-mob: 430px;
+$size-vars: ();
+$colors: (
+    "black": #141315,
+    "gray": #70707a,
+    "gray-light": #e0e0e0,
+    "white": #f8f6f3,
+);

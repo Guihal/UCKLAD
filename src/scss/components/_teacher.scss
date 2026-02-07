@@ -1,0 +1,32 @@
+@use '@scss/global' as *;
+
+.teacher {
+    --photo-size: #{cl(350px, 200px)};
+    --gap: #{cl(70px, 40px)};
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap);
+
+    &:nth-child(2n) {
+        flex-direction: row-reverse;
+    }
+
+    &__photo {
+        width: var(--photo-size);
+        height: var(--photo-size);
+        border-radius: 50%;
+        overflow: hidden;
+    }
+
+    &__wrapper {
+        width: calc(100% - var(--gap) - var(--photo-size));
+        min-width: min(cl(400px), 100%);
+        flex-grow: 1;
+
+        display: flex;
+        flex-direction: column;
+        gap: cl(24px, 16px);
+    }
+}

@@ -1,0 +1,431 @@
+@use '@scss/global' as *;
+@use 'sass:string' as string;
+
+:root {
+    --document-height: 100vh;
+    --document-height: 100lvh;
+    font-family: Inter, system-ui, sans-serif;
+    font-weight: 400;
+    font-size: cl(20px, 16px);
+    line-height: 1.5;
+    box-sizing: border-box;
+    min-height: var(--document-height);
+
+    overflow-x: clip;
+    overflow-y: auto;
+    text-wrap: balance;
+    text-wrap: pretty;
+
+    @include media-pc('min-width') {
+        font-size: s(20px);
+    }
+
+    background: c('white');
+}
+
+*:focus-visible {
+    outline: c('red') solid 1px;
+}
+
+.hero-default {
+    padding: cl(181px, 60px) 0;
+}
+
+.learn {
+    padding: cl(78px, 48px) 0;
+}
+
+.title:last-child {
+    margin-bottom: 0;
+}
+
+.intro2 {
+    .text--fs20 {
+        max-width: cl(820px);
+    }
+}
+
+.more {
+    display: flex;
+    gap: cl(32px);
+    align-items: center;
+
+    svg {
+        transition: inherit;
+
+        path {
+            transition: inherit;
+            fill: var(--color);
+        }
+    }
+
+    &_icon {
+        width: cl(66px);
+        height: cl(15px);
+    }
+}
+
+.container {
+    margin: 0 auto;
+    max-width: cl($content-width);
+    box-sizing: border-box;
+    padding: 0 var(--container-padding);
+    gap: var(--gap);
+}
+
+.card__wrapper {
+    --element-width: 100%;
+    --container-width: var(--element-width);
+    --cards-count: 1;
+    --gap: #{cl(0)};
+    --gap-per-card: calc(var(--gap) * (var(--cards-count) - 1) / var(--cards-count));
+    --card-width: calc(var(--container-width) / var(--cards-count) - var(--gap-per-card));
+}
+
+script,
+style,
+link {
+    display: none !important;
+}
+
+:root {
+    --document-top: 0px;
+
+    --container-padding: #{cl($content-padding)};
+    overflow: hidden;
+    @include media-pc() {
+        --container-padding: #{cl(20px, 15px)};
+    }
+}
+
+:root .admin-bar {
+    --document-top: 32px;
+
+    @include media('(max-width: 782px)') {
+        --document-top: 46px;
+    }
+}
+
+:root {
+    --header-height: cl(81px, 29.4px);
+
+    @include media-pc(min-width) {
+        --header-height: cl(80px);
+    }
+}
+
+.ov-hidden {
+    overflow: hidden;
+}
+
+.img {
+    object-fit: cover;
+    object-position: center center;
+    width: 100%;
+    height: 100%;
+    display: block;
+    aspect-ratio: inherit;
+
+    &__wrapper {
+        width: calc(var(--img-w) * 1px);
+        height: calc(var(--img-h) * 1px);
+        aspect-ratio: var(--img-w) / var(--img-h);
+    }
+}
+
+.section {
+    visibility: hidden;
+    margin-bottom: cl(100px, 64px);
+    min-height: fit-content;
+
+    &:has(.section__bg) {
+        position: relative;
+    }
+
+    &__bg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+
+        &::after {
+            content: '';
+            position: absolute;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: rgba(c('black'), 0.6);
+        }
+    }
+
+    &.visible {
+        visibility: visible;
+    }
+}
+
+.loader {
+    position: relative;
+
+    &:has(.visible) {
+        min-height: cl(300px);
+    }
+
+    &__icon {
+        --size: #{cl(50px, 30px)};
+        width: var(--size);
+        height: var(--size);
+        animation: infinite 1s ease-in-out rotate;
+
+        @keyframes rotate {
+            0% {
+                rotate: 0deg;
+            }
+            50% {
+                rotate: 360deg;
+            }
+            100% {
+                rotate: 720deg;
+            }
+        }
+    }
+
+    &_el {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        left: 0;
+        top: 0;
+        background: c('white');
+        opacity: 0;
+        display: none;
+        transition-property: display, opacity;
+        transition-timing-function: ease-in-out;
+        transition-duration: var(--transition-timing-def);
+        transition-behavior: allow-discrete;
+        z-index: 10;
+        align-items: center;
+        justify-content: center;
+
+        &.loader__right {
+            width: 20%;
+            left: auto;
+            right: 0;
+            background: transparent;
+
+            @keyframes shadowPulse {
+                0%,
+                100% {
+                    // Состояние "насыщенности"
+                    box-shadow: inset cl(-60px) 0 cl(50px) cl(-20px) #fff;
+                }
+                50% {
+                    // Состояние "затухания"
+                    box-shadow: inset cl(-20px) 0 cl(30px) cl(-10px) rgba(255, 255, 255, 0.5);
+                }
+            }
+
+            &.visible {
+                // Имитируем градиент через жирную белую тень справа
+                box-shadow: inset cl(-50px) 0 cl(40px) cl(-20px) #fff;
+                animation: shadowPulse infinite 1.5s ease-in-out;
+
+                @starting-style {
+                    box-shadow: inset 0 0 0 0 rgba(255, 255, 255, 0);
+                }
+            }
+        }
+
+        &.visible {
+            opacity: 1;
+            display: flex;
+
+            @starting-style {
+                opacity: 0;
+            }
+        }
+    }
+}
+
+a,
+img {
+    -webkit-user-drag: none;
+    user-drag: none;
+}
+
+:root {
+    --document-width: calc(100vw / 1px);
+}
+
+.star__container {
+    --star-count: 5;
+    --star-width: #{cl(21px)};
+    --star-height: #{cl(20px)};
+    --gap: #{cl(4px)};
+
+    position: relative;
+    display: inline-flex;
+    gap: var(--gap);
+}
+
+.star {
+    &::before {
+        content: '';
+        display: block;
+        height: 100%;
+        width: string.unquote('calc(min(max(calc(var(--rating) - var(--i) * 20), 0), 20) / 20 * 100%)');
+        background: c('gold');
+    }
+    --i: 1;
+    width: var(--star-width);
+    height: var(--star-height);
+    background: transparent;
+    mask: #{get_image('star.svg')} center / contain no-repeat;
+    mask-size: var(--star-width) var(--star-height);
+
+    @for $i from 1 through 5 {
+        &:nth-child(#{$i}) {
+            --i: #{$i - 1};
+        }
+    }
+}
+
+@-moz-document url-prefix() {
+    :root {
+        --document-width: 1000;
+    }
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+@keyframes show {
+    from {
+        opacity: 0;
+        scale: 0.98;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes hide {
+    from {
+        opacity: 1;
+        scale: 1;
+    }
+
+    to {
+        opacity: 0;
+        scale: 0.98;
+    }
+}
+
+::view-transition-old(root) {
+    animation: 0.2s ease-in-out both hide;
+}
+
+::view-transition-new(root) {
+    animation: 0.2s ease-in-out both show;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#main {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+    max-height: 100vh;
+    height: 100%;
+    /* max-height: calc(var(--document-height) - var(--header-height)); */
+    /* min-height: calc(100vh - var(--header-height)); */
+    overflow-y: auto;
+    width: 100%;
+    padding-top: var(--header-height);
+    box-sizing: border-box;
+    scrollbar-gutter: stable;
+    display: block;
+}
+
+:root {
+    margin: 0 !important;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    box-sizing: border-box;
+    padding-top: var(--document-top);
+}
+
+footer {
+    justify-self: end;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: c('red') c('white');
+}
+
+::-webkit-scrollbar-track {
+    background: c('white');
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: c('red');
+    border-color: c('white');
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
+}
+
+.title {
+    margin-bottom: cl(64px, 32px);
+
+    &__line {
+        display: none;
+        --height: #{cl(4px, 2px)};
+        flex-grow: 1;
+        height: var(--height);
+        border-radius: calc(var(--height) / 2);
+        background: c('black');
+        width: auto;
+
+        @include media-mob() {
+            display: none !important;
+        }
+
+        &s {
+            display: flex;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            gap: cl(32px, 16px);
+
+            &--visible {
+                .title__line {
+                    display: block;
+                }
+            }
+
+            .text {
+                width: fit-content;
+            }
+        }
+    }
+}

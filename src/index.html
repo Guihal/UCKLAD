@@ -1,0 +1,24 @@
+```basa ts/src/index.html#L1-20
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <!-- Immediate redirect to the pages index used by the dev server -->
+        <meta http-equiv="refresh" content="0; url=/html/pages/index.html" />
+        <title>Redirecting…</title>
+        <script>
+            // JS fallback: replace so this page doesn't remain in history
+            (function () {
+                try {
+                    location.replace('/html/pages/index.html');
+                } catch (e) {
+                    /* ignore */
+                }
+            })();
+        </script>
+    </head>
+    <body>
+        <p>Redirecting to <a href="/html/pages/index.html">/html/pages/index.html</a>…</p>
+    </body>
+</html>

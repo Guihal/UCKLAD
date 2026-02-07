@@ -1,0 +1,151 @@
+@use "./components/tooltip";
+@use "./components/accordion/main" as fuck;
+@use "./components/popups/main";
+@use "./components/entities/checkbox";
+@use "./components/entities/color";
+@use "./components/entities/avialable";
+@use "./components/entities/price";
+@use "./components/entities/sort";
+@use "./pc";
+@use "./clear";
+@use "@scss/global" as *;
+
+.t-store__filter__search-and-sort,
+.t951__sidebar,
+.t-store__filter__chosen-bar {
+    display: none !important;
+}
+
+:root {
+    interpolate-size: allow-keywords;
+}
+
+.js-store-grid-cont {
+    max-width: 100% !important;
+    margin: 0 !important;
+
+    .t-store__card-list {
+        display: grid;
+        row-gap: z(40px);
+        column-gap: z(16px);
+        grid-template-columns: repeat(auto-fill, minmax(z(300px), 1fr));
+        @include media("(min-width: 1300px)") {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .js-product {
+            min-width: auto !important;
+            max-width: none !important;
+            width: 100% !important;
+
+            @include reset-pm();
+
+            [data-option-type] {
+                display: none;
+            }
+
+            [data-option-type="color"] {
+                display: block;
+            }
+
+            .js-store-prod-descr,
+            .js-product-edition-option-name {
+                display: none;
+            }
+
+            .store__card__wrap_txt-and-opts,
+            .t-store__card__textwrapper,
+            .js-store-price-wrapper {
+                @include reset-pm();
+            }
+
+            .js-store-prod-name {
+                @include reset-pm();
+                @include t(16px, 1.5);
+                margin-top: z(12px) !important;
+                letter-spacing: 0.01em;
+                text-transform: uppercase;
+            }
+
+            .t-store__card__mark-wrapper {
+                left: 0 !important;
+                top: 0 !important;
+
+                .t-store__card__mark {
+                    border-radius: 0 0 12px 0 !important;
+                    background: c("white") !important;
+                    width: auto;
+                    height: auto;
+                    padding: z(6px) z(5px);
+                    @include t(12px, 1.4);
+                    color: c("black") !important;
+
+                    letter-spacing: 0.01em;
+                }
+            }
+
+            .js-product-controls-wrapper {
+                @include reset-pm();
+                margin-top: z(12px);
+            }
+
+            .js-store-price-wrapper div,
+            .js-store-price-wrapper span {
+                @include t(15px, 1.5);
+                margin-top: z(4px) !important;
+                letter-spacing: 0.01;
+                text-transform: uppercase;
+            }
+        }
+
+        .t-store__grid-separator {
+            display: none;
+        }
+
+        .t-product__option-variants_color {
+            padding: 0 !important;
+            margin: 0 !important;
+            display: flex;
+            flex-wrap: wrap;
+            gap: z(13px);
+
+            .t-product__option-checkmark {
+                --size: #{z(22px)};
+                display: block;
+                width: var(--size);
+                height: var(--size);
+                border-radius: 0 !important;
+                border: none;
+                margin: 0;
+
+                &:before {
+                    height: 100% !important;
+                    width: 100% !important;
+                    left: 0 !important;
+                    top: 0 !important;
+                    border-radius: 0 !important;
+
+                    box-sizing: border-box !important;
+                    border: z(1px) solid var(--Black, #141315) !important;
+                }
+            }
+            .t-product__option-input:checked
+                + .t-product__option-checkmark_color:after {
+                content: "";
+                display: block;
+                --sizef: calc(100% - 2px * var(--zoom));
+                border: 1px solid #fff;
+                height: var(--sizef) !important;
+                left: calc(1px * var(--zoom)) !important;
+                top: calc(1px * var(--zoom)) !important;
+                width: var(--sizef) !important;
+                box-sizing: border-box;
+                position: absolute;
+            }
+        }
+    }
+}
+
+:root {
+    --zoom: 1;
+}

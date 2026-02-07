@@ -1,0 +1,102 @@
+@use "@scss/global" as *;
+
+.accordion {
+    --accordion-content-height: 0;
+
+    width: 100%;
+    border-bottom: z(1px) solid var(--Neutral-300, #e6e1da);
+    box-sizing: border-box;
+
+    &_btn {
+        padding: z(24px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        cursor: pointer;
+        user-select: none;
+        background: transparent;
+        transition: background 0.3s ease-in-out;
+        box-sizing: border-box;
+
+        @media (hover: hover) {
+            &:hover {
+                background: var(--Neutral-100, #f2efea);
+            }
+        }
+
+        @include t(18px);
+
+        /* &::after {
+            content: "";
+            width: cl(21px, 21px);
+            height: cl(13px, 13px);
+            background-image: var(--rel-image);
+            rotate: 180deg;
+            transition: rotate var(--transition-timing-def) ease-in-out;
+        } */
+    }
+
+    &--disabled {
+        .accordion_btn::after {
+            display: none;
+        }
+    }
+
+    &_icon {
+        width: z(24px);
+        height: z(24px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        transition: rotate 0.3s ease-in-out;
+
+        &::after,
+        &::before {
+            content: "";
+            display: block;
+            width: z(14px);
+            height: z(1.3px);
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            translate: -50% -50%;
+            border-radius: calc(z(1.3px) / 2);
+            background: c("black");
+        }
+
+        &::before {
+            rotate: 90deg;
+        }
+    }
+
+    &__content {
+        transition-property: max-height, opacity;
+        transition-duration: 0.3s;
+        transition-timing-function: ease-in-out;
+        opacity: 0;
+        overflow: hidden;
+        max-height: 0;
+
+        &-inner {
+            padding: z(24px);
+            display: flex;
+            flex-direction: column;
+            gap: z(16px);
+
+            @include t();
+        }
+
+        &.animated {
+            max-height: var(--accordion-content-height);
+            opacity: 1;
+        }
+    }
+
+    &--open {
+        .accordion_icon {
+            rotate: 45deg;
+        }
+    }
+}

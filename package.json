@@ -1,0 +1,42 @@
+{
+  "name": "BasedPack",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "mode": "production",
+  "scripts": {
+    "build:watch": "bunx --hot vite build --watch",
+    "build:watch:main": "PAGE=main vite build --watch",
+    "build:watch:product": "PAGE=product vite build --watch",
+    "preview": "vite preview"
+  },
+  "repository": {},
+  "keywords": [],
+  "browserslist": [
+    "> 1%",
+    "last 3 version"
+  ],
+  "devDependencies": {
+    "@types/core-js": "^2.5.8",
+    "autoprefixer": "^10.4.23",
+    "css-mqpacker": "^7.0.0",
+    "cssnano": "^7.1.2",
+    "ejs": "^3.1.10",
+    "path": "^0.12.7",
+    "postcss": "^8.5.6",
+    "postcss-preset-env": "^10.6.0",
+    "sass": "^1.97.1",
+    "terser": "^5.44.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "vite-plugin-html": "^3.2.2",
+    "webpack-node-externals": "^3.0.0"
+  },
+  "dependencies": {
+    "glob": "^13.0.0",
+    "greenlet": "^1.1.0",
+    "imask": "^7.6.1",
+    "tinypool": "^2.1.0",
+    "ts-debounce": "^4.0.0"
+  }
+}

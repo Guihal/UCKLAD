@@ -1,0 +1,110 @@
+@use '@scss/global' as *;
+@use 'sass:math' as math;
+
+.text {
+    $f-sizes: (128, 96, 90, 64, 48, 40, 36, 34, 32, 30, 24, 20, 18, 16, 12);
+    $f-weights: (400, 700);
+    $l-heights: (200, 150, 120, 100);
+
+    --f: 0;
+    --color: #{c('black')};
+    --color-hover: var(--color);
+    --color-action: var(--color-hover);
+    --l-h: inherit;
+    color: var(--color);
+    line-height: var(--l-h);
+
+    &--second-family {
+        font-family: 'GillSans', system-ui, sans-serif;
+    }
+
+    &--center {
+        text-align: center;
+    }
+
+    &--italic {
+        font-style: italic;
+    }
+
+    &--under {
+        text-decoration: underline;
+    }
+
+    &--ov {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &--pre {
+        white-space: pre-wrap;
+    }
+
+    &[class*='hover'],
+    &[class*='action'] {
+        transition-property: color, fill;
+        transition-duration: var(--transition-timing);
+        transition-timing-function: ease-in-out;
+        cursor: pointer;
+    }
+
+    &[class*='hover'] {
+        @media (hover: hover) {
+            &:hover {
+                --color: var(--color-hover);
+            }
+        }
+    }
+
+    &[class*='action'] {
+        &:active {
+            --color: var(--color-action);
+        }
+    }
+
+    @each $f-sp in ($f-sizes) {
+        &--fs#{$f-sp} {
+            $fspcpx: $f-sp * 1px;
+
+            font-size: cl($fspcpx);
+
+            @each $f-sm in ($f-sizes) {
+                @if ($f-sm < $f-sp) {
+                    &.text--fsm#{$f-sm} {
+                        $fsmpx: $f-sm * 1px;
+                        font-size: cl($fspcpx, $fsmpx);
+                    }
+                }
+            }
+        }
+    }
+
+    @each $key, $color in ($colors) {
+        &--#{$key} {
+            --color: #{$color};
+        }
+    }
+
+    @each $w in ($f-weights) {
+        &--w#{$w} {
+            font-weight: #{$w};
+        }
+    }
+
+    @each $key, $color in ($colors) {
+        &--hover-#{$key} {
+            --color-hover: #{$color};
+        }
+    }
+
+    @each $key, $color in ($colors) {
+        &--action-#{$key} {
+            --color-action: #{$color};
+        }
+    }
+
+    @each $l-h in ($l-heights) {
+        &--lh#{$l-h} {
+            --l-h: #{math.div($l-h, 100)};
+        }
+    }
+}

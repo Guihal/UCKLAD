@@ -1,0 +1,57 @@
+@use "./vars" as *;
+
+@mixin export-fluid() {
+    :root {
+        @each $key, $val in $size-vars {
+            #{$key}: #{$val};
+        }
+    }
+}
+
+@mixin hover() {
+    @media (hover: hover) {
+        &:hover {
+            @content;
+        }
+    }
+}
+
+@mixin active() {
+    &:active {
+        @content;
+    }
+}
+
+@mixin media($condition) {
+    @media #{$condition} {
+        @content;
+    }
+}
+
+@mixin media-pc($thr: "max-width") {
+    @include media("(#{$thr}: 1520px)") {
+        @content;
+    }
+}
+
+@mixin media-tablet($thr: "max-width") {
+    @include media("(#{$thr}: 768px)") {
+        @content;
+    }
+}
+
+@mixin media-mob($thr: "max-width") {
+    @include media("(#{$thr}: 480px)") {
+        @content;
+    }
+}
+
+@mixin reset-pm() {
+    padding: 0 !important;
+    margin: 0 !important;
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+}
+
+@mixin btn-reset() {
+}

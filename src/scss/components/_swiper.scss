@@ -1,0 +1,96 @@
+@use '@scss/global' as *;
+
+.swiper {
+    width: 100%;
+    max-width: 100%;
+    overflow: clip;
+    touch-action: pan-y;
+    user-select: none;
+
+    &-wrapper {
+        will-change: transform;
+        width: fit-content;
+        display: flex;
+        gap: var(--gap);
+        cursor: grab;
+
+        &.grabbed {
+            cursor: grabbing;
+        }
+    }
+
+    &-nav {
+        display: flex;
+        align-items: center;
+        gap: cl(16px, 12px);
+
+        &-el {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            --size: #{cl(60px, 50px)};
+            width: var(--size);
+            height: var(--size);
+            border-radius: 50%;
+            padding: 0 !important;
+
+            svg {
+                flex-shrink: 0;
+                width: cl(17px, 13px);
+                height: cl(30px, 23px);
+            }
+        }
+    }
+
+    &-slide {
+        width: var(--card-width);
+
+        user-select: none;
+
+        img,
+        a {
+            -webkit-user-drag: none;
+            user-drag: none;
+        }
+
+        img {
+            pointer-events: none;
+        }
+    }
+
+    &-pag {
+        display: flex;
+        gap: cl(18px);
+        justify-content: center;
+        width: 100%;
+        flex-wrap: wrap;
+
+        &:has(.swiper-pag_el) {
+            margin-top: cl(70px, 60px);
+        }
+
+        &_el {
+            height: cl(9px);
+            width: cl(61px);
+            border-radius: cl(4.5px);
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.3s ease-in-out;
+            background-color: #d4d4d4;
+
+            &--active {
+                background-color: c('red');
+            }
+
+            @include media('(hover: hover)') {
+                &:hover {
+                    background-color: c('red');
+                }
+            }
+
+            &:active {
+                background-color: c('red');
+            }
+        }
+    }
+}

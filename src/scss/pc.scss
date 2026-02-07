@@ -1,0 +1,65 @@
+@use "@scss/global" as *;
+
+.filters__nav-bar {
+    margin-bottom: z(16px);
+    @include t();
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    @include media-tablet() {
+        flex-direction: row-reverse;
+    }
+
+    &__wrapper {
+        display: flex;
+    }
+
+    &_el {
+        border-right: z(0.5px) solid #8e8e98;
+        padding: z(4px) 0;
+        padding-right: z(12px);
+        padding-left: z(12px);
+        border-collapse: collapse;
+        box-sizing: border-box;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        span {
+            transition: text-shadow 0.3s ease-in-out;
+        }
+
+        &:active {
+            span {
+                text-shadow:
+                    0.0005em 0 0 currentColor,
+                    -0.0005em 0 0 currentColor,
+                    0 0.0005em 0 currentColor,
+                    0 -0.0005em 0 currentColor;
+            }
+        }
+
+        &:first-child {
+            border-left: none;
+            padding-left: 0;
+        }
+
+        &:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        @include media-tablet() {
+            display: none;
+
+            &:last-child {
+                display: flex !important;
+                padding: z(4px) 0;
+                padding-right: z(12px);
+                padding-left: z(12px);
+            }
+        }
+    }
+}

@@ -1,0 +1,128 @@
+@use "@scss/global" as *;
+
+.tooltip {
+    @include t();
+    position: relative;
+
+    &_btn {
+        display: flex;
+        gap: z(14px);
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        user-select: none;
+
+        svg {
+            transition: rotate 0.3s ease-in-out;
+        }
+
+        @media (hover: hover) {
+            &:hover {
+                span {
+                    &::before {
+                        opacity: 1;
+                    }
+                }
+            }
+        }
+
+        &:active {
+            span {
+                text-shadow:
+                    0.0005em 0 0 currentColor,
+                    -0.0005em 0 0 currentColor,
+                    0 0.0005em 0 currentColor,
+                    0 -0.0005em 0 currentColor;
+            }
+        }
+        span {
+            @include t();
+
+            position: relative;
+            height: fit-content;
+
+            transition: text-shadow 0.3s ease;
+            text-shadow: 0 0 0 transparent;
+
+            &::before {
+                content: "";
+                width: 100%;
+                top: 100%;
+                left: 0;
+                height: z(1px);
+                border-radius: calc(z(1px) / 2);
+                opacity: 0;
+                transition: opacity 0.3s ease-in-out;
+                background: c("black");
+                display: block;
+                position: absolute;
+            }
+        }
+    }
+
+    &__content {
+        --offset: #{z(20px)};
+        border: 0.5px solid #e6e1da;
+        box-sizing: border-box;
+        background: #f8f6f3;
+        padding: z(12px);
+        z-index: 1000;
+        position: absolute;
+        left: 0;
+        top: 100%;
+        transition:
+            display 0.3s ease-in-out,
+            opacity 0.3s ease-in-out;
+        transition-behavior: allow-discrete;
+        opacity: 0;
+        display: none;
+        overflow: auto;
+        max-width: calc(100vw - var(--tooltip-bound-left) - var(--offset));
+        max-height: calc(100vh - var(--tooltip-bound-top) - var(--offset));
+        width: max-content;
+        flex-direction: column;
+        gap: z(16px);
+
+        @media (max-width: 768px) {
+            &.mobile {
+                position: fixed;
+                top: auto;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: auto;
+                max-width: 100%;
+            }
+        }
+
+        &.top {
+            top: auto;
+            bottom: 100%;
+
+            max-height: calc(var(--tooltip-bound-bottom) - var(--offset));
+        }
+
+        &.right-align {
+            left: auto;
+            right: 0;
+            max-width: calc(var(--tooltip-bound-right) - var(--offset));
+        }
+    }
+
+    &.open {
+        .tooltip_btn {
+            svg {
+                rotate: 180deg;
+            }
+        }
+
+        .tooltip__content {
+            opacity: 1;
+            display: flex;
+
+            @starting-style {
+                opacity: 0;
+            }
+        }
+    }
+}

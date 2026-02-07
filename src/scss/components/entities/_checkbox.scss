@@ -1,0 +1,77 @@
+@use "@scss/global" as *;
+
+.filter__checkbox {
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: z(10px);
+
+    input {
+        display: none;
+    }
+
+    &_indicator {
+        height: z(18px);
+        width: z(18px);
+        border-radius: z(4px);
+        box-sizing: border-box;
+        border: z(1px) solid c("black");
+        transition: background-color 0.3s ease-in-out;
+        background: transparent;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        svg {
+            display: none;
+            --stroke: #{c("white")};
+            transition:
+                display 0.3s ease-in-out,
+                opacity 0.3s ease-in-out;
+            transition-behavior: allow-discrete;
+
+            path {
+                stroke: var(--stroke);
+                transition: stroke 0.3s ease-in-out;
+            }
+        }
+    }
+
+    &_text {
+        height: fit-content;
+    }
+
+    &:has(input:checked) {
+        .filter__checkbox_indicator {
+            background: c("black");
+            svg {
+                display: block;
+                opacity: 1;
+                --stroke: #{c("white")};
+
+                @starting-style {
+                    --stroke: transparent;
+                    opacity: 0;
+                }
+            }
+        }
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            .filter__checkbox_indicator {
+                svg {
+                    display: block;
+                    opacity: 1;
+                    --stroke: #{c("gray")};
+
+                    @starting-style {
+                        --stroke: transparent;
+                        opacity: 0;
+                    }
+                }
+            }
+        }
+    }
+}

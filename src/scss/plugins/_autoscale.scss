@@ -1,0 +1,35 @@
+.guihal_scaled-parent {
+    --height: auto;
+    height: var(--height);
+}
+
+.guihal_scaled {
+    width: calc(100% / var(--zoom)) !important;
+    transform: scale(var(--zoom)) !important;
+    height: fit-content !important;
+    transform-origin: top left !important;
+
+    &.t-popup,
+    &.t985__overlay,
+    &.t1002__wishlistwin,
+    &.t706__cartpage,
+    &.t706__sidebar {
+        width: calc(100% / var(--zoom)) !important;
+        height: calc(100% / var(--zoom)) !important;
+        min-width: calc(100% / var(--zoom)) !important;
+        min-height: calc(100% / var(--zoom)) !important;
+    }
+
+    &.t706__cartpage {
+        transform-origin: top right !important;
+    }
+
+    &.t978__tooltip-menu {
+        height: auto !important;
+        width: auto !important;
+    }
+
+    &.t451__container {
+        width: calc(100% / var(--zoom)) !important;
+    }
+}

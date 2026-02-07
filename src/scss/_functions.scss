@@ -1,0 +1,25 @@
+@use "./vars" as *;
+@use "sass:math";
+@use "sass:map";
+@use "sass:string";
+
+@function c($name) {
+    @if not map.has-key($colors, $name) {
+        @error "Color `#{$name}` does not exist in $colors map.";
+    }
+    @return map.get($colors, $name);
+}
+
+@function z($val) {
+    @return #{calc($val * var(--zoom))};
+}
+
+@mixin t($fs: 15px, $lh: 1, $cName: "black", $fw: 400) {
+    $c: c($cName);
+    color: $c;
+    font-family: var(--t-text-font, Arial);
+    font-size: z($fs);
+    font-style: normal;
+    font-weight: $fw;
+    line-height: $lh;
+}

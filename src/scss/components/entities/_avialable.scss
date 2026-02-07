@@ -1,0 +1,110 @@
+@use "@scss/global" as *;
+
+.filter__avialable {
+    display: flex;
+    align-items: center;
+    gap: z(8px);
+    user-select: none;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    &_indicator {
+        --b-w: #{z(1px)};
+        --h: #{z(18px)};
+        --offset: #{z(1px)};
+        box-sizing: border-box;
+        background: transparent;
+        border-width: var(--b-w);
+        border-color: c("black");
+        border-style: solid;
+        border-radius: z(9px);
+        padding: z(1px);
+        width: z(28px);
+        height: z(18px);
+        transition: background-color 0.3s ease-in-out;
+
+        &__wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+
+            &::after {
+                position: absolute;
+                aspect-ratio: 1 / 1;
+                top: 0;
+                left: 0;
+
+                transition:
+                    left 0.3s ease-in-out,
+                    background-color 0.3s ease-in-out,
+                    translate 0.3s ease-in-out;
+                content: "";
+                display: block;
+                background-color: c("black");
+                border-radius: 50%;
+                width: auto;
+                height: 100%;
+            }
+        }
+    }
+
+    input {
+        display: none;
+    }
+
+    &:has(input:checked) {
+        .filter__avialable_indicator {
+            background-color: c("black");
+
+            &__wrapper::after {
+                background-color: c("white");
+                translate: -100%;
+                left: 100%;
+            }
+        }
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            .filter__avialable_text {
+                &::before {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    &:active {
+        .filter__avialable_text {
+            text-shadow:
+                0.0005em 0 0 currentColor,
+                -0.0005em 0 0 currentColor,
+                0 0.0005em 0 currentColor,
+                0 -0.0005em 0 currentColor;
+        }
+    }
+
+    &_text {
+        @include t();
+
+        position: relative;
+        height: fit-content;
+
+        transition: text-shadow 0.3s ease;
+        text-shadow: 0 0 0 transparent;
+
+        &::before {
+            content: "";
+            width: 100%;
+            top: 100%;
+            left: 0;
+            height: z(1px);
+            border-radius: calc(z(1px) / 2);
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            background: c("black");
+            display: block;
+            position: absolute;
+        }
+    }
+}

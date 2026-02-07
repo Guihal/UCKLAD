@@ -1,0 +1,67 @@
+@use "@scss/global" as *;
+
+.filter__radio {
+    &-sort_item {
+        display: flex;
+        align-items: center;
+        gap: z(10px);
+        cursor: pointer;
+        user-select: none;
+
+        @media (hover: hover) {
+            &:hover .filter__radio-sort_item_indicator {
+                &::after {
+                    background-color: var(--Neutral-300, #e6e1da);
+                }
+            }
+        }
+
+        &:active .filter__radio-sort_item_indicator {
+            background-color: c("black");
+
+            &::after {
+                background-color: var(--Pure-white, #f8f6f3);
+            }
+        }
+
+        &:has(input:checked) {
+            .filter__radio-sort_item_indicator {
+                background-color: c("black");
+
+                &::after {
+                    background-color: var(--Pure-white, #f8f6f3);
+                }
+            }
+        }
+
+        &_indicator {
+            width: z(18px);
+            height: z(18px);
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: z(1px) solid var(--Neutral-300, #e6e1da);
+            border-radius: 50%;
+            transition:
+                border-color 0.3s ease-in-out,
+                background-color 0.3s ease-in-out;
+            background-color: transparent;
+            flex-shrink: 0;
+
+            &::after {
+                content: "";
+                display: block;
+                width: z(6px);
+                height: z(6px);
+                border-radius: 50%;
+                background-color: transparent;
+                transition: background-color 0.3s ease-in-out;
+            }
+        }
+
+        input {
+            display: none;
+        }
+    }
+}

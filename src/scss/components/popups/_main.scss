@@ -1,0 +1,204 @@
+@use "@scss/global" as *;
+
+.popup {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1001;
+    transition:
+        opacity 0.3s ease-in-out,
+        display 0.3s ease-in-out allow-discrete;
+
+    opacity: 0;
+
+    background: transparent;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: none;
+    justify-items: start;
+    flex-direction: column;
+    align-items: end;
+
+    &::after {
+        content: "";
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        left: 0;
+        top: 0;
+        backdrop-filter: blur(2px);
+        background: var(--opacity-dark-25, rgba(33, 33, 33, 0.25));
+        z-index: 1;
+    }
+
+    &__inner {
+        position: relative;
+        z-index: 2;
+        width: fit-content;
+        height: 100%;
+        overflow-y: auto;
+    }
+
+    &__wrapper {
+        position: relative;
+        cursor: auto;
+        box-sizing: border-box;
+
+        min-height: fit-content;
+        width: fit-content;
+        height: 100%;
+        background: var(--Pure-white, #f8f6f3);
+
+        min-width: min(100vw, z(500px));
+    }
+
+    &__head {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: z(16px) z(24px);
+        background: var(--Old-white, #f2efea);
+        box-sizing: border-box;
+    }
+
+    &__content {
+        max-height: calc(
+            var(--popup-height) - var(--popup-head-height) - var(
+                    --popup-footer-height
+                )
+        );
+        height: calc(
+            var(--popup-height) - var(--popup-head-height) - var(
+                    --popup-footer-height
+                )
+        );
+        overflow-y: auto;
+    }
+
+    &__footer {
+        padding: z(32px) z(24px);
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: z(8px);
+
+        .filter__avialable {
+            border: none;
+            justify-content: start;
+        }
+    }
+
+    &__title {
+        @include t(24px);
+
+        text-transform: uppercase;
+    }
+
+    &__clear {
+        @include t();
+        padding: z(14.5px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: z(0.5px) solid var(--Black, #141315);
+        box-sizing: border-box;
+        background-color: transparent;
+        transition:
+            0.3s ease-in-out background-color,
+            0.3s ease-in-out color;
+        cursor: pointer;
+        user-select: none;
+
+        @media (hover: hover) {
+            &:hover {
+                background-color: c("black");
+                color: c("white");
+            }
+        }
+
+        &:active {
+            background-color: c("black");
+            color: c("white");
+        }
+    }
+
+    &__close {
+        width: z(24px);
+        height: z(24px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        transition: background 0.3s ease-in-out;
+        background: c("white");
+        rotate: 45deg;
+        border-radius: 50%;
+
+        @media (hover: hover) {
+            &:hover {
+                background: c("black");
+
+                &::after,
+                &::before {
+                    background: c("white");
+                }
+            }
+        }
+
+        &::after,
+        &::before {
+            transition: background 0.3s ease-in-out;
+            content: "";
+            display: block;
+            width: z(14px);
+            height: z(1.3px);
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            translate: -50% -50%;
+            border-radius: calc(z(1.3px) / 2);
+            background: c("black");
+        }
+
+        &::before {
+            rotate: 90deg;
+        }
+    }
+
+    &.default {
+        display: none;
+        opacity: 0;
+
+        @starting-style {
+            opacity: 0;
+        }
+    }
+
+    &.animated {
+        display: flex;
+        opacity: 1;
+
+        @starting-style {
+            opacity: 0;
+        }
+    }
+
+    &__open {
+        gap: z(8px);
+        span {
+            @include t();
+        }
+    }
+
+    .filter__avialable {
+        display: flex !important;
+    }
+}
+
+:root:has(.popup.animated) {
+    overflow: hidden;
+}
