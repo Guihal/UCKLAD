@@ -53,5 +53,15 @@
     padding-inline: 0 !important;
 }
 
+@mixin reset() {
+    padding: 0 !important;
+    margin: 0 !important;
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    background: transparent !important;
+}
+
 @mixin btn-reset() {
 }

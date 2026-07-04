@@ -6,8 +6,8 @@
   "mode": "production",
   "scripts": {
     "build:watch": "bunx --hot vite build --watch",
-    "build:watch:main": "PAGE=main vite build --watch",
-    "build:watch:product": "PAGE=product vite build --watch",
+    "build:watch:main": "bunx PAGE=main --hot vite build --watch",
+    "build:watch:product": "bunx PAGE=product --hot vite build --watch",
     "preview": "vite preview"
   },
   "repository": {},

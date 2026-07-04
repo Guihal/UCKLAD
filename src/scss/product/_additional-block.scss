@@ -1,0 +1,147 @@
+// ========================================
+// Additional Block - для табов "Дополнительно"
+// ========================================
+@use "@scss/global" as *;
+
+.t-container.guihal-additional-wrapper-container {
+    margin-top: z(100px);
+    padding: 0 z(20px);
+    box-sizing: border-box;
+
+    @include media("(max-width: 980px)") {
+        max-width: 100%;
+    }
+
+    @include media-mob() {
+        padding: 0 z(15px);
+    }
+
+    &:after,
+    & *:after {
+        display: none !important;
+    }
+
+    > .guihal-additional-element {
+        --main-gap: #{z(102px)};
+        --info-width: calc(50% - var(--main-gap) / 2);
+        --gallery-width: calc(50% - var(--main-gap) / 2);
+        --overlap: #{z(-43px)};
+
+        display: flex;
+        justify-content: space-between;
+        gap: var(--main-gap);
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: var(--overlap);
+
+        @include media("(max-width: 980px)") {
+            margin-bottom: z(32px);
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        // Каждый второй элемент - row-reverse (текст и картинка меняются местами)
+        &:nth-child(even) {
+            .guihal-additional-wrapper {
+                flex-direction: row-reverse;
+
+                @include media("(max-width: 980px)") {
+                    flex-direction: column;
+                }
+            }
+        }
+
+        @include media("(max-width: 1200px)") {
+            --main-gap: #{z(20px)};
+        }
+
+        @include media("(max-width: 980px)") {
+            flex-direction: column;
+        }
+
+        .guihal-additional-wrapper {
+            display: flex;
+            gap: var(--main-gap);
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+
+            @include media("(max-width: 980px)") {
+                flex-direction: column;
+            }
+
+            .guihal-additional-text {
+                width: var(--info-width);
+                text-align: start !important;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+
+                @include media("(max-width: 980px)") {
+                    align-items: start;
+                }
+
+                @include media("(max-width: 980px)") {
+                    width: 100%;
+                }
+
+                &__title {
+                    @include t(30px, 1.3);
+                    margin-bottom: z(8px);
+                    text-align: start !important;
+                    max-width: z(402px);
+                    width: 100%;
+                    text-transform: uppercase;
+
+                    @include media("(max-width: 980px)") {
+                        text-align: start;
+                        font-size: z(24px);
+                        max-width: none;
+                    }
+                }
+
+                &__content {
+                    @include t(18px, 1.5);
+                    color: c("gray");
+                    text-align: start;
+                    max-width: z(402px);
+                    width: 100%;
+
+                    @include media("(max-width: 980px)") {
+                        text-align: start;
+                        font-size: z(16px);
+                        max-width: none;
+                    }
+
+                    p {
+                        margin-bottom: z(12px);
+
+                        &:last-child {
+                            margin-bottom: 0;
+                        }
+                    }
+                }
+            }
+
+            .guihal-additional-image {
+                width: var(--gallery-width);
+                flex-shrink: 0;
+
+                @include media("(max-width: 980px)") {
+                    width: 100%;
+                }
+
+                img {
+                    width: 100%;
+                    height: auto;
+                    display: block;
+                    object-fit: cover;
+                    aspect-ratio: 616 / 672;
+                }
+            }
+        }
+    }
+}

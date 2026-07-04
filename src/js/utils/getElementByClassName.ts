@@ -7,5 +7,5 @@ export function getElementByClassName(
     return null;
   }
 
-  return els[0];
+  return els[0] as HTMLElement;
 }

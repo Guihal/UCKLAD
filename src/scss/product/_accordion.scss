@@ -1,0 +1,29 @@
+@use "@scss/global" as *;
+
+.t-store__product-snippet .guihal-accordions {
+    margin-top: z(40px);
+    width: 100%;
+
+    .accordion {
+        border: none;
+        border-top: 0.5px solid var(--Black, #141315);
+
+        &:last-child {
+            border-bottom: 0.5px solid var(--Black, #141315);
+        }
+
+        border-collapse: collapse;
+
+        &_btn {
+            padding: z(12px) 0;
+
+            span {
+                @include t(18px);
+            }
+        }
+
+        &__content-inner {
+            padding: z(12px) 0 !important;
+        }
+    }
+}

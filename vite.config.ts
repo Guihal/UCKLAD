@@ -16,7 +16,7 @@ export default defineConfig(({ command, mode }) => {
     inlineDynamicImports: true, // Работает только для single-entry, инлайнит динамику
     build: {
       outDir: "../app",
-      emptyOutDir: true, // Важно: не затирать outDir при множественных билдах
+      emptyOutDir: false, // Важно: не затирать outDir при множественных билдах
       sourcemap: false,
       minify: true, // Явно указываем или оставляем undefined
       polyfillModulePreload: false,

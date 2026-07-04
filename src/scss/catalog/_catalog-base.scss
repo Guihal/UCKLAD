@@ -1,0 +1,36 @@
+// ========================================
+// UCKLAD - Catalog Base Styles
+// ========================================
+// Базовые стили для каталога Tilda Store
+
+// ========================================
+// Global Settings
+// ========================================
+@use "@scss/global" as *;
+
+:root {
+    // Разрешает использование CSS interpolate-size для плавных анимаций
+    interpolate-size: allow-keywords;
+    // Масштабный коэффициент для responsive размерности через z()
+    --zoom: 1;
+}
+
+// ========================================
+// Tilda Elements Hiding
+// ========================================
+// Скрываем стандартные элементы Tilda, которые заменяем кастомными
+
+// Поиск и сортировка Tilda (используем свои)
+.t-store__filter__search-and-sort {
+    display: none !important;
+}
+
+// Боковая панель с фильтрами Tilda (используем свою navbar + popup)
+.t951__sidebar {
+    display: none !important;
+}
+
+// Панель выбранных фильтров Tilda (используем свою clear систему)
+.t-store__filter__chosen-bar {
+    display: none !important;
+}

@@ -1,0 +1,281 @@
+@use "@scss/global" as *;
+.t-store__product-snippet {
+    .t-store__card__mark-wrapper {
+        display: none;
+    }
+
+    .t-store__prod-popup__info {
+        height: fit-content;
+        top: calc(z(10px) + var(--header-height)) !important;
+    }
+
+    .t-store__prod-popup__title-wrapper {
+        padding-top: z(8px);
+        display: flex;
+        flex-direction: column;
+        padding-bottom: z(8px);
+        border-bottom: 0.5px solid c("black");
+        margin-bottom: z(32px);
+
+        .t-store__card__mark {
+            @include reset();
+            @include t(14px);
+
+            &-wrapper {
+                position: static;
+                width: fit-content;
+                display: block;
+                padding: z(4px);
+                background: c("neutral") !important;
+                margin-bottom: z(8px) !important;
+            }
+        }
+
+        .js-store-prod-name {
+            @include reset();
+            @include t(30px);
+            text-transform: uppercase;
+            margin-bottom: z(8px) !important;
+            display: flex;
+            justify-content: space-between;
+            gap: z(10px);
+
+            @include media("(max-width: 980px)") {
+                font-size: z(24px);
+            }
+        }
+
+        .t-store__prod-popup__brand,
+        .t-store__prod-popup__sku {
+            @include t(14px, 1, "gray");
+            margin-top: 0 !important;
+            margin-bottom: z(8px) !important;
+        }
+
+        > div:last-child {
+            margin-bottom: 0 !important;
+        }
+    }
+
+    // цена
+    .js-store-price-wrapper {
+        margin-bottom: z(32px) !important;
+
+        .js-store-prod-price,
+        .js-store-prod-price-old {
+            @include t(28px, 1, "black", 500);
+        }
+
+        .js-store-prod-price-old {
+            opacity: 0.5;
+        }
+    }
+    // опции
+    .js-product-controls-wrapper {
+        margin-bottom: z(32px) !important;
+
+        .js-product-edition-option {
+            @include reset();
+
+            margin-bottom: z(16px) !important;
+            user-select: none;
+
+            &:last-child {
+                margin-bottom: 0 !important;
+            }
+
+            .js-product-edition-option-name {
+                @include t(16px);
+                margin-bottom: z(12px);
+            }
+
+            .t-product__option-item {
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            // кнопки обычные
+            &[data-view-type="buttons"]:not([data-option-type="color"]) {
+                .t-product__option-variants {
+                    gap: z(8px);
+
+                    .t-product__option-item {
+                        padding: z(8px) z(12px) !important;
+                        transition: 0.3s ease-in-out border;
+                        border: z(1px) solid c("neutral");
+                        background: transparent;
+
+                        @include hover {
+                            border: z(1px) solid c("black");
+                        }
+
+                        @include active {
+                            border: z(1px) solid c("black");
+                        }
+
+                        &[class*="active"] {
+                            border: z(1px) solid c("black");
+                        }
+
+                        .t-product__option-title {
+                            @include t(16px);
+                        }
+                    }
+                }
+            }
+
+            // цвета
+            .t-product__option-variants_color {
+                padding: 0 !important;
+                margin: 0 !important;
+                display: flex;
+                flex-wrap: wrap;
+                gap: z(13px);
+                position: relative !important;
+                padding-bottom: z(20px) !important;
+
+                .t-product__option-item {
+                    position: static !important;
+                }
+
+                .t-product__option-item_active {
+                    .t-product__option-title {
+                        opacity: 1 !important;
+                        pointer-events: all !important;
+                    }
+                }
+
+                .t-product__option-title {
+                    &::after {
+                        display: none;
+                    }
+
+                    transform: none !important;
+                    position: absolute;
+                    background: transparent !important;
+                    padding: 0 !important;
+                    border-radius: 0 !important;
+                    @include t(12px, 1, "gray");
+                    display: block !important;
+                    opacity: 0 !important;
+                    pointer-events: none !important;
+                    transition: opacity 0.3s ease-in-out;
+                    top: auto !important;
+                    left: 0 !important;
+                    bottom: 0 !important;
+                }
+
+                .t-product__option-checkmark {
+                    --size: #{z(24px)};
+                    display: block;
+                    width: var(--size);
+                    height: var(--size);
+                    border-radius: 0 !important;
+                    border: none;
+                    margin: 0;
+
+                    &:before {
+                        height: 100% !important;
+                        width: 100% !important;
+                        left: 0 !important;
+                        top: 0 !important;
+                        border-radius: 0 !important;
+
+                        box-sizing: border-box !important;
+                        border: z(1px) solid var(--Black, #141315) !important;
+                    }
+                }
+
+                .t-product__option-input:checked
+                    + .t-product__option-checkmark_color:after {
+                    content: "";
+                    display: block;
+                    --sizef: calc(100% - 2px * var(--zoom));
+                    border: 1px solid #fff;
+                    height: var(--sizef) !important;
+                    left: calc(1px * var(--zoom)) !important;
+                    top: calc(1px * var(--zoom)) !important;
+                    width: var(--sizef) !important;
+                    box-sizing: border-box;
+                    position: absolute;
+                }
+            }
+        }
+    }
+
+    .t1002__addBtn {
+        @include reset;
+        --fill: #{transparent};
+        --stroke: #{c("black")};
+
+        background: transparent;
+        border: none;
+
+        svg {
+            padding: 0;
+
+            path {
+                stroke: var(--stroke) !important;
+                fill: var(--fill) !important;
+                transition:
+                    stroke 0.3s ease-in-out,
+                    fill 0.3s ease-in-out;
+            }
+        }
+
+        @include hover {
+            --stroke: #{c("black")};
+            --fill: #{c("black")};
+        }
+
+        @include active {
+            --stroke: #{c("black")};
+            --fill: #{c("black")};
+        }
+
+        &.t1002__addBtn_active {
+            --stroke: #{c("black")};
+            --fill: #{c("black")};
+        }
+    }
+
+    .t-store__prod-popup__btn {
+        --color: #{c("white")};
+        --bg: #{c("black")};
+        display: flex;
+        width: 100% !important;
+        border-radius: 0 !important;
+        transition: background-color 0.3s ease-in-out !important;
+        border: 0.5px solid c("black") !important;
+        background-color: var(--bg) !important;
+
+        &::after {
+            display: none;
+        }
+
+        * {
+            color: var(--color);
+            display: block;
+        }
+
+        .js-store-prod-popup-buy-btn-txt {
+            @include t(16px, 1, "white");
+            transition: color 0.3s ease-in-out;
+
+            color: var(--color) !important;
+        }
+
+        @include hover() {
+            --color: #{c("black")};
+            --bg: #{c("white")};
+        }
+    }
+
+    .t-store__prod-popup__btn-wrapper {
+        margin: 0 !important;
+    }
+
+    .js-store-prod-all-text {
+        @include t(16px, 1.5);
+    }
+}

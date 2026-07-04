@@ -121,9 +121,8 @@ export class Popup {
   };
 
   onEscape = (ev: KeyboardEvent) => {
-    ev.preventDefault();
-
     if (ev.key === "Escape") {
+      ev.preventDefault();
       this.close();
     }
   };
@@ -143,9 +142,14 @@ export class Popup {
     const t = ev.target as HTMLElement;
     this.isPointerDownInside = this.isClickOnPopup(t);
 
+    // If pointer down started on trigger link, skip closeTimeout — let onClick handle toggle
+    if (t.closest(`[href="#${this.id}"]`)) {
+      return;
+    }
+
     // If pointer down started outside popup, schedule close
     if (!this.isPointerDownInside) {
-      this.closeTimeout = window.setTimeout(() => {
+      this.closeTimeout = setTimeout(() => {
         this.close();
       }, 10);
     }
@@ -175,17 +179,20 @@ export class Popup {
 
   // Update popup dimensions (head, footer, and content heights)
   updateDimensions = () => {
-    const head = this.element.querySelector('.popup__head') as HTMLElement;
-    const footer = this.element.querySelector('.popup__footer') as HTMLElement;
-    
+    const head = this.element.querySelector(".popup__head") as HTMLElement;
+    const footer = this.element.querySelector(".popup__footer") as HTMLElement;
+
     const headHeight = head ? head.offsetHeight : 0;
     const footerHeight = footer ? footer.offsetHeight : 0;
     const popupHeight = this.element.offsetHeight;
-    
+
     // Set CSS custom properties
-    this.element.style.setProperty('--popup-head-height', `${headHeight}px`);
-    this.element.style.setProperty('--popup-footer-height', `${footerHeight}px`);
-    this.element.style.setProperty('--popup-height', `${popupHeight}px`);
+    this.element.style.setProperty("--popup-head-height", `${headHeight}px`);
+    this.element.style.setProperty(
+      "--popup-footer-height",
+      `${footerHeight}px`,
+    );
+    this.element.style.setProperty("--popup-height", `${popupHeight}px`);
   };
 
   // Start continuous dimension updates
@@ -207,7 +214,7 @@ export class Popup {
 
   onClick = (ev: MouseEvent) => {
     if (this.isSleep) return;
-    
+
     if (!ev.isTrusted) {
       this.isSleep = true;
       setTimeout(() => {
@@ -215,7 +222,7 @@ export class Popup {
       }, 40);
       return;
     }
-    
+
     if (!this.closeOnClick) return;
 
     const target = ev.target as HTMLElement;
@@ -229,7 +236,7 @@ export class Popup {
       ev.preventDefault();
       ev.stopImmediatePropagation();
 
-      if (this.animator.state.value === "animated") {
+      if (this.state.value === "open") {
         this.close();
       } else {
         this.open();

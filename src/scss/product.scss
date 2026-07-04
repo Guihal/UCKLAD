@@ -1,4 +1,49 @@
-@use "./product/panel";
+// ========================================
+// UCKLAD - Product Styles Entry Point
+// ========================================
+// Главный файл для сборки стилей страницы товара
+
+@use "@scss/global" as *;
+
+// Импорт основных стилей продукта
+@use "./product/main";
+// Импорт дополнительных стилей
 @use "./product/additional";
+// Импорт информационного блока
+@use "./product/info";
+// Импорт галереи продукта
 @use "./product/gallery";
+// Импорт аккордеона
 @use "./product/accordion";
+// Импорт дополнительных блоков (из табов "Дополнительно")
+@use "./product/additional-block";
+@use "./components/accordion/main" as f;
+
+:root {
+    --zoom: 1;
+    font-family: var(--t-text-font, Arial);
+}
+
+:root {
+    --zoom: 1;
+
+    .t706 *,
+    .t706__bubble-container * {
+        font-family: var(--t-text-font, Arial) !important;
+    }
+
+    .t706__bubble {
+        border-radius: 0 !important;
+    }
+}
+
+.r:has(.t-store__prod-snippet__container) {
+    background: #f8f6f3 !important;
+}
+
+input {
+    font-family: var(
+        --uc-typo-fontfamily-xG1Vx9a,
+        "Secretary_normal"
+    ) !important;
+}

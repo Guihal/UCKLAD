@@ -491,7 +491,7 @@ export class PriceRangeEntity extends TemplateEntity {
       percentage = ((currentValue - minValue) / range) * 100;
       this.controller.topWrapper.style.setProperty("--price-min-percent", `${percentage}%`);
     } else {
-      percentage = (currentValue / maxValue) * 100;
+      percentage = ((currentValue - minValue) / range) * 100;
       this.controller.topWrapper.style.setProperty("--price-max-percent", `${percentage}%`);
     }
   }

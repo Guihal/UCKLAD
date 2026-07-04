@@ -1,0 +1,31 @@
+// ========================================
+// guihal_gallery - Custom Product Gallery
+// ========================================
+
+.guihal_gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: z(8px);
+
+    &__item {
+        position: relative;
+        cursor: pointer;
+        overflow: hidden;
+
+        &:hover {
+            opacity: 0.9;
+        }
+    }
+
+    &__image {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+    }
+}
+
+// Скрываем оригинальную галерею
+.t-store__prod-popup__slider {
+    display: none !important;
+}

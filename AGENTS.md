@@ -4,55 +4,109 @@
 
 ## Project Overview
 
-BasedPack — обертка над стандартными фильтрами Tilda для улучшения UX. Кастомные фильтры дублируются в navbar и popup.
+BasedPack — обертка над стандартными фильтрами Tilda для улучшения UX. Кастомные фильтры дублируются в navbar и popup. Также включает улучшения для страницы товара.
 
 **Tech Stack:**
 - Build: Vite 7.3.0 + TypeScript 5.9.3 + SCSS
 - Templating: EJS
 - Runtime: Bun server (port 3001, CORS enabled)
 - Package Manager: pnpm
+- Scripts runner: bunx
 
 ## Structure
 
 ```
 src/
   js/
-    main.ts                    # Entry point
-    filtersEntryPoint.ts        # Main logic
-    controllers/               # Controller logic
-      controller.ts            # Base controller
-      PriceController.ts       # Price filters
-      SortController.ts        # Sort filters
-      ColorController.ts       # Color filters
-      BarController.ts         # Navbar
-      PopupController.ts       # Popup
-    entities/                  # Filter entities
-      Template.ts              # Base entity
-      Checkbox.ts, Color.ts    # Checkboxes, colors
-      PriceRange.ts, PriceInput.ts  # Price filters
-      Avialable.ts, RadioSort.ts
+    main.ts                    # Entry point для каталога
+    product.ts                 # Entry point для страницы товара
+    catalog/                   # Логика фильтров (ранее в корне)
+      filtersEntryPoint.ts     # Основная логика фильтров
+      getNodes.ts              # DOM node management
+      createClear.ts           # Кнопки очистки
+      createNavBar.ts          # Навбар
+      createPopup.ts           # Попап
+      createPopupOpen.ts       # Обработчик открытия
+      setHeaderHeight.ts       # Высота хедера
+      setWishSvg.ts            # Wishlist SVG
+    product/                   # Логика страницы товара (НОВОЕ)
+      head.ts                  # Хедер товара (метки, wishlist)
+      price.ts                 # Анимация цены
+      accordion.ts             # Аккордеон
+      additional.ts            # Дополнительные фичи
+      images.ts                # Изображения
+      getDataFromScript.ts     # Данные из Tilda
+      types.ts                 # Типы
+    controllers/               # Контроллеры фильтров
+      controller.ts            # Базовый
+      PriceController.ts
+      SortController.ts
+      ColorController.ts
+      BarController.ts
+      PopupController.ts
+    entities/                  # Сущности фильтров
+      Template.ts              # Базовая
+      Checkbox.ts, Color.ts
+      PriceRange.ts, PriceInput.ts
+      Avialable.ts, RadioSort.ts, Radio.ts
     elementsGetters/          # DOM getters
-    utils/                     # Utils (reactive, createElement, etc.)
+    filtersUtils/             # Утилиты фильтров
+    utils/                    # Общие утилиты
+      reactive.ts             # Proxy реактивность
+      createElement.ts         # Создание элементов
+      elementReady.ts          # Ожидание элементов
+      getElementByClassName.ts
+      getElementByTagName.ts
+      Tooltip.ts              # Тултипы
+      Popup.ts                # Попап утилита
+      Form.ts                 # Формы
+      Accordion.ts            # Аккордеон
+      Animator/               # Анимации
+    tilda/                    # Интеграции Tilda
+      setZoom.ts              # Zoom → --zoom CSS var
+      setAutoscale.ts
+      favoriteProducts/       # Избранные товары
+      linkedColors/          # Связанные цвета
   scss/
+    catalog/                  # Стили каталога
+      _catalog-base.scss
+      _catalog-grid.scss
+    product/                  # Стили товара (НОВОЕ)
+      _product-main.scss
+      _product-info.scss
+      _product-gallery.scss
+      _product-accordion.scss
+      _product-additional.scss
     components/
-    _functions.scss            # z(), c(), t() functions
+    _functions.scss          # z(), c(), t()
     _vars.scss
-app/
+    _mixins.scss
+  html/
+    pages/
+      main.html              # Каталог
+      product.html           # Товар
+app/                        # Output
 plugins/
+  vite-build-counter.ts    # Счетчик билдов
 ```
 
 ## Commands
 
 ```bash
-pnpm install          # Install deps
-npm run dev           # Dev mode (hot reload)
-npm run build         # Production build
-npm run build:watch   # Watch build
-PAGE=main npm run build  # Build specific page
-npm run preview       # Preview
+pnpm install               # Установка зависимостей
+npm run dev                # Dev mode (hot reload)
+npm run build              # Production build
+npm run build:watch        # Watch build
+PAGE=main npm run build    # Сборка конкретной страницы
+PAGE=product npm run build # Сборка страницы товара
+npm run preview            # Preview
 ```
 
 ## Architecture
+
+**Multi-page:**
+- `main.ts` → каталог (фильтры)
+- `product.ts` → страница товара
 
 **Components:**
 - Controllers — управляют группами фильтров
@@ -70,20 +124,24 @@ npm run preview       # Preview
 - Proxy-based реактивность
 - Двусторонняя синхронизация Tilda ↔ кастомные
 - Debounce для оптимизации
-- DOM-ready инициализация
+- Pointer events для drag'n'drop
 
 ## Key Features
 
 - Интеграция с Tilda stores
-- Система масштабирования через `--zoom`
-- Multi-page build
+- Система масштабирования через `--zoom` (setZoom.ts)
+- Multi-page build (PAGE=main/product)
 - Double initialization (navbar + popup)
+- Анимация цены на странице товара
+- Tooltip с pointer events
+- Build counter plugin
 
 ## Quick Reference
 
 **Entry Points:**
-- `src/js/main.ts` - initialization
-- `src/js/filtersEntryPoint.ts` - main filter logic
+- `src/js/main.ts` — каталог
+- `src/js/product.ts` — товар
+- `src/js/catalog/filtersEntryPoint.ts` — логика фильтров
 
 **Controllers:** управляют поведением фильтров  
 **Entities:** представляют элементы фильтров  
@@ -97,6 +155,7 @@ npm run preview       # Preview
 - Custom Range Sliders: pointer events (pointerdown/move/up)
 - Clear buttons: защита через `data-key` атрибуты
 - Z-index: метод `updateRangeZIndex()` для граничных значений
+- PriceInput: сначала `setBladeValue()`, потом `setupMask()`
 
 ## Solved Issues
 
@@ -109,3 +168,4 @@ npm run preview       # Preview
 
 - Ручное тестирование в Tilda
 - Автотесты отсутствуют
+- ~10,500+ билдов

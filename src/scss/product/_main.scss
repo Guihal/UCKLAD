@@ -1,0 +1,80 @@
+@use "@scss/global" as *;
+
+.t-store__product-snippet {
+    [itemprop="productID"] + .t-container {
+        max-width: none;
+
+        > div {
+            --main-gap: max(
+                min(calc(104px / 1550px * 100%), #{z(104px)}),
+                #{z(20px)}
+            );
+            --info-width: max(
+                #{z(400px)},
+                min(calc(510px / 1550px * 100%), min(#{z(510px)}, 100%))
+            );
+            --gallery-width: calc(100% - var(--main-gap) - var(--info-width));
+            display: flex;
+            justify-content: space-between;
+            gap: var(--main-gap);
+            padding-right: z(20px) !important;
+            flex-wrap: wrap;
+            box-sizing: border-box;
+
+            @include media("(max-width: 980px)") {
+                padding: 0 z(20px) !important;
+            }
+
+            @include media-mob() {
+                padding: 0 z(15px) !important;
+            }
+
+            @include media("(max-width: 1200px)") {
+                --main-gap: #{20px};
+            }
+
+            .js-store-prod-slider {
+                padding: 0 !important;
+                margin: 0 !important;
+                min-width: z(300px);
+                width: var(--gallery-width);
+                max-width: none;
+                flex-grow: 1;
+
+                .t-store__prod-popup__gallery-column {
+                    display: grid;
+                    grid-template-columns: repeat(
+                        auto-fill,
+                        minmax(z(300px), 1fr)
+                    );
+                    gap: z(4px);
+
+                    @include media("(min-width: 1540px)") {
+                        grid-template-columns: repeat(2, 1fr);
+                    }
+                }
+
+                .t-store__prod-popup__wrapper {
+                    margin: 0 !important;
+                    width: 100% !important;
+                }
+            }
+
+            .t-store__prod-popup__info {
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: none;
+                flex-grow: 1;
+                width: var(--info-width);
+
+                @include media("(max-width: 980px)") {
+                    --info-width: auto;
+                }
+            }
+
+            &::after {
+                display: none;
+            }
+        }
+    }
+}
